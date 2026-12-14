@@ -21,7 +21,9 @@ Business Profile and gives your business a memory you own.
 
 - The Rank-in-Maps remote MCP server, `https://app.ctbmarketing.com/mcp`
   (Streamable HTTP, OAuth sign-in; no API keys).
-- The `rim-start` skill, which routes plain-language requests to the right tools.
+- The `rim-start` skill, which routes plain-language requests to the right tools,
+  and the `rank-in-maps-last-30-days` skill. All instructions ship in the
+  plugin; nothing is loaded from a server at run time.
 - Commands: `/rank-in-maps:start`, `/rank-in-maps:audit`,
   `/rank-in-maps:approvals`, `/rank-in-maps:rank-map`,
   `/rank-in-maps:last30days`.
