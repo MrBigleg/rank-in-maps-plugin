@@ -8,11 +8,11 @@ Ask Claude what it already knows about one branch and which facts need checking.
   with access to the files can use them when you switch tools.
 - **An open, source-linked local SEO knowledge base.** Claude answers from
   published local SEO and Google Business Profile guidance, with sources.
-- **Live data.** Live Google search and Maps data, Gemini grounded in Google
-  Search and Maps, Search Console, Google Analytics, and your profile's reviews
-  and posts.
+- **Live data.** Google Search and Maps data, Search Console, Google Analytics,
+  and your profile's reviews and posts.
 - **Interactive views in the chat.** Audits, action plans, competitors,
-  profile health, scorecards and approvals render inside Claude.
+  profile health, scorecards and approvals can render in clients that support
+  MCP Apps.
 - **Drafts you approve.** Review replies, posts, descriptions and category
   changes wait in your Rank-in-Maps action queue. Nothing reaches Google until
   you press OK, and Claude cannot approve its own drafts.
@@ -28,21 +28,23 @@ Ask Claude what it already knows about one branch and which facts need checking.
   `/rank-in-maps:approvals`, `/rank-in-maps:rank-map`,
   `/rank-in-maps:last30days`.
 
-Nothing runs on your computer. The plugin contains only Markdown instructions,
-a manifest and an icon.
+The package contains Markdown instructions, JSON configuration and an icon.
+The MCP server runs remotely.
 
 ## Getting started
 
-1. Install the plugin:
+1. In Claude Code, add the marketplace and install the plugin:
 
    ```
-   /plugin install rank-in-maps --marketplace MrBigleg/rank-in-maps-plugin
+   /plugin marketplace add MrBigleg/rank-in-maps-plugin
+   /plugin install rank-in-maps@rank-in-maps
    ```
 
-   Then sign in to Rank-in-Maps when Claude asks (a free
-   account works).
-2. Ask **Start with Rank-in-Maps**. Claude finds your business on Google,
-   connects it and walks you through its free first audit.
+   Sign in to Rank-in-Maps when Claude asks.
+2. Ask **Start with Rank-in-Maps**. If you need to connect a business, Claude
+   shows you the matching Google listing and asks you to confirm it first.
+3. Ask **What do you already know about this branch, and where did you find it?**
+   Claude checks the saved business facts and flags any gaps.
 
 ## Data it sends
 
