@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "rank-in-maps",
-  "version": "0.9.2",
-  "description": "Portable Rank-in-Maps skills and MCP access for evidence-grounded local SEO workflows.",
+  "version": "0.9.3",
+  "description": "Build a second brain for your business. Keep confirmed facts and evidence in files you own, then use them for local SEO audits and drafts you approve.",
   "author": {
     "name": "CTB Digital Marketing Co., LTD.",
     "url": "https://www.rank-in-maps.com"
@@ -11,6 +11,8 @@
   "repository": "https://github.com/MrBigleg/rank-in-maps-plugin",
   "license": "MIT",
   "keywords": [
+    "second-brain",
+    "business-brain",
     "local-seo",
     "google-business-profile",
     "rank-in-maps"
@@ -70,8 +72,8 @@
       },
       "interface": {
         "displayName": "Rank-in-Maps",
-        "shortDescription": "The local SEO layer for AI",
-        "longDescription": "Rank-in-Maps is not another rank tracker. It is the local SEO layer your AI plugs into for Google Business Profile work. Your AI does the thinking; Rank-in-Maps supplies the memory, the knowledge, the live data and a safe way to act on Google.\n\nYOUR BUSINESS, REMEMBERED\n- A Second Brain you own. Confirmed facts, evidence, findings and actions live in a structured folder in your own Google Drive, in the open OKF (Open Knowledge Format). Your AI reads it every session, so it never starts from zero.\n- Portable by design. The folder ships its own instructions, so any AI can use it, and it keeps working if you ever leave Rank-in-Maps.\n- Owner answers stick. What you tell your AI about your services, area and customers is saved once and reused in every audit, draft and plan.\n\nKNOWLEDGE, NOT GUESSES\n- An open, source-linked local SEO knowledge base. Answers on Google Business Profile, Maps and local search come from a published, open-source body of guidance, with every page linked to its sources.\n- Reviewed workflows. Specialist skills for audits, review strategy and local research load on demand, with their authors credited.\n\nLIVE DATA FROM REAL SOURCES\n- Live Google search and Maps data, Gemini grounded in Google Search and Google Maps, Search Console and Google Analytics, plus your profile's own reviews, posts and performance.\n- Profile health watches your listing's standing on Google and flags problems early.\n- Review intelligence shows which themes in your 2 and 3 star reviews pull your average down, and triages new reviews for spam and urgent issues.\n\nAUDITS THAT TURN INTO FIXES\n- Google Business Profile audit: a score, the fixes that matter most, and every finding explained in plain words.\n- Website audit: technical and on-page checks plus name, address and phone consistency with your profile.\n- Competitor gaps: what your nearest competitors cover on their websites and social channels that you don't.\n- Category suggestions: primary and secondary categories checked against Google's own classification and what competitors use.\n- A ranked local action plan that ties each step back to its evidence.\n\nINTERACTIVE VIEWS\nIn hosts that support them, audits, action plans, competitor comparisons, profile health, scorecards and approvals arrive as live views in the conversation, not walls of text. You can also save your own views of the numbers you care about.\n\nONE LAYER, EVERY AGENT\nThe same tools work in ChatGPT, Claude, Cursor, Codex and Gemini over MCP, and agent to agent over A2A. Your Second Brain, your history and your approvals stay the same whichever AI you use.\n\nYOUR AI DRAFTS, YOU PRESS OK\nReview replies, Google posts, business descriptions, categories, opening hours, service areas and website fixes are drafted for you. Each waits in your Rank-in-Maps action queue with a before and after preview. Nothing reaches Google or your website until you approve it, and no AI can approve its own drafts.\n\nFAIR AND SAFE\nFree account to start, with a free first audit and a free visibility scorecard. Paid actions always tell you the price and ask first. Sign-in is OAuth; you never paste an API key or password into chat.\n\nWHO IT'S FOR\nLocal business owners who want an optimised Google profile without learning SEO, and agencies running many locations from one account.\n\nTRY ASKING\n- \"Start with Rank-in-Maps.\"\n- \"Show my Google Business Profile audit and fix the top issue.\"\n- \"What do my 3-star reviews have in common?\"\n- \"Which categories should my business use?\"\n- \"What are my competitors' websites covering that mine isn't?\"\n- \"What drafts are waiting for my OK?\"",
+        "shortDescription": "A second brain for business",
+        "longDescription": "Every time you start a conversation with a new AI, you're back to explaining your business.\n\nRank-in-Maps builds a second brain for your business. A living, structured collection of everything your AI needs to understand who you are, what you do, who your customers are and what's happening in your market.\n\nYou own it. You can take it with you. And it gets more useful every time you work.\n\nWe've started with local SEO.\n\nSay your restaurant is in a shopping centre. After 9 pm, the only way in is through the car park on level two. You know that. Your regulars know that. The family trying to find you for the first time doesn't.\n\nSave those directions in your Business Brain with the branch they apply to. Keep the files in your own Google Drive or a folder you choose. Give another AI access to those files and it can use the same directions to draft a reply or suggest a change to your website.\n\nCheck your Google Business Profile, compare local search visibility and spot recurring problems in reviews. Review proposed profile changes in your Rank-in-Maps Action Queue. Nothing goes live on Google without your approval.",
         "developerName": "CTB Digital Marketing Co., LTD.",
         "category": "Business & Operations",
         "capabilities": [
@@ -83,9 +85,9 @@
         "privacyPolicyURL": "https://www.rank-in-maps.com/privacy",
         "termsOfServiceURL": "https://www.rank-in-maps.com/terms",
         "defaultPrompt": [
-          "Start with Rank-in-Maps and show the next step for my account.",
-          "Explain my saved audit findings and the most useful next actions.",
-          "Read my saved business facts and show what is confirmed or still unknown."
+          "Help me build a second brain for my business. Check what we already know and ask me about the gaps.",
+          "What would a new AI need to know about this location? Show me the sources and flag anything out of date.",
+          "What do my three-star reviews have in common? Show me what to fix first."
         ],
         "brandColor": "#182b49",
         "composerIcon": "./assets/rank-in-maps-logo.png",

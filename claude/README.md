@@ -1,11 +1,11 @@
 # Rank-in-Maps for Claude
 
-The local SEO layer for your AI. Rank-in-Maps connects Claude to your Google
-Business Profile and gives your business a memory you own.
+Rank-in-Maps builds a second brain for your business. Start with local SEO.
+Ask Claude what it already knows about one branch and which facts need checking.
 
-- **A Second Brain of your business.** Confirmed facts, evidence, findings and
-  actions are kept in a structured folder in your own Google Drive, in the open
-  OKF format, so Claude picks up where you left off.
+- **A Business Brain you own.** Keep confirmed facts, evidence and decisions in
+  your own Google Drive in Open Knowledge Format (OKF). A compatible agent
+  with access to the files can use them when you switch tools.
 - **An open, source-linked local SEO knowledge base.** Claude answers from
   published local SEO and Google Business Profile guidance, with sources.
 - **Live data.** Live Google search and Maps data, Gemini grounded in Google
