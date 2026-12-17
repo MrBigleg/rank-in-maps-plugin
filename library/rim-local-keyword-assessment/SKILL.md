@@ -14,17 +14,9 @@ metadata:
   forkedFrom.license: MIT
   forkedFrom.forkedAt: '2026-08-22'
   forkedFrom.forkReason: >
-    Medium fork — the conceptual framework (local keyword categories, implicit-vs-explicit intent,
-    SERP-layout table, intent classification, page-mapping rules) is genuinely portable and needs no
-    live tools. The tool-dependent process steps (pulling live volume/difficulty from
-    Semrush/Ahrefs/DataForSEO, scraping competitor SERPs) are removed — this fork assesses coverage
-    and opportunity conceptually from the bundle rather than producing a numeric keyword map. NOTE:
-    RIM already has real Search Console performance data (gscPerformanceCache) that this skill's own
-    "Volume Data is Unreliable for Local" section names as the correct ground truth over tool
-    estimates. As of v0.2.0 (2026-09-30) the bundle can also carry measured local keyword research
-    (volume in the business's own area, national difficulty, intent and a Map Pack verdict), and
-    this skill uses it directly. Flagged in the eval findings doc as a bundle-extension opportunity;
-    done in v0.2.0.
+    Bundle-fed fork: keeps local keyword categories, intent classification, SERP-layout table and
+    page-mapping rules while removing live scraping/volume-tool steps. Uses RIM's supplied Search
+    Console data and measured local keyword research (v0.2.0) directly.
 ---
 
 # Local Keyword Assessment (bundle-fed, single pass)

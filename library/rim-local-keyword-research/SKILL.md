@@ -8,7 +8,7 @@ description: >
   keywords for [business]", "which keywords should we track", or "local keyword research", on a
   connected Rank-in-Maps business.
 metadata:
-  version: 0.1.0
+  version: 0.1.1
   forkedFrom.repo: garrettjsmith/localseoskills
   forkedFrom.path: skills/local-keyword-research.md
   forkedFrom.revision: 5568713ea22636a561143ae290107e7b894af7e5
@@ -121,6 +121,10 @@ For each candidate:
 Read `limitations` and `run` before anything else: they say if the volume scope
 fell back to a broader place, if a step failed, or if only some keywords got
 difficulty, intent and Map Pack data. Repeat those caveats in your summary.
+If the provider fell back to a broader scope, treat those volumes as context
+only. Validate local demand before prioritizing from volume. Owned evidence
+such as relevant Search Console queries can still justify a local action;
+state what that evidence measures.
 
 ### 5. Prioritize
 
@@ -136,6 +140,9 @@ Build a plan from what you measured. Use these tiers; do not invent a score.
   Organic content, not Maps.
 - **Validate:** candidates with no measured data. Say what would validate them
   (Search Console after a page exists, or a metrics lookup).
+- **Skip:** generic category labels such as “Services” unless independent
+  evidence establishes a relevant customer search intent. A category seed
+  and provider volume alone do not establish that intent.
 - **Skip:** `navigational` keywords that aren't the business's own brand, however
   large the volume. A high-volume navigational phrase is people looking for
   someone else's site.
