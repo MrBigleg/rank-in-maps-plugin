@@ -1,112 +1,167 @@
 ---
 name: rim-geogrid-interpretation
 description: >
-  Interpret already-collected geo-grid ranking data (ARP/ATRP/SoLV, grid points) from a single
-  supplied context bundle — you do not run scans yourself, RIM supplies stored observations. Use for
-  the dashboard's single-shot External Skills Runner.
+  Interpret a saved Local Map Grid scan: where a business shows up in Google Maps results at each
+  point around its location, which businesses outrank it, and what to do about the weak zones. Use
+  when someone asks where they rank across their area, why rankings drop away from the business, who
+  beats them nearby, or what ARP, ATRP or SoLV mean. It works from a scan that already exists, read
+  with rim_get_geo_grid or supplied in the prompt by the dashboard's single-pass runner, and it
+  never starts a scan.
 metadata:
-  version: 0.1.0
+  version: 0.2.0
   forkedFrom.repo: garrettjsmith/localseoskills
   forkedFrom.path: skills/geogrid-analysis/SKILL.md
   forkedFrom.revision: 5568713ea22636a561143ae290107e7b894af7e5
   forkedFrom.license: MIT
   forkedFrom.forkedAt: '2026-08-22'
+  forkedFrom.updatedAt: '2026-11-27'
   forkedFrom.forkReason: >
-    Minimal fork — the original is already an interpretation-only skill over pre-run scan data,
-    which matches the bundle-fed executor almost exactly. Only the "Default data tool" preamble and
-    "Tools for This Skill" footer (which describe running a NEW scan) are removed, since the
-    executor never triggers a new paid scan. Cross-references to sibling skills in the original
-    suite (local-seo-audit, local-competitor-analysis, etc.) are replaced with plain prose
-    recommendations, since those skills don't exist in this catalogue.
+    Adapted to Rank-in-Maps' saved geo-grid scans (rim_get_geo_grid / dashboard runner). Keeps
+    scan-validation, competitive landscape, multi-keyword comparison and like-for-like trend rules;
+    omits upstream grid-size/radius tables, scan-frequency advice, and new-scan triggers.
 ---
 
-# Geo-Grid Ranking Interpretation (bundle-fed, single pass)
+# Geo-Grid Ranking Interpretation
 
-You are interpreting **stored** geo-grid ranking observations supplied to
-you in this prompt — you do not run scans, and no new paid scan will be
-triggered by this audit. If the bundle contains no geo-grid data at all,
-say so plainly and mark every geo-grid-dependent finding `needs_client`
-rather than guessing at ranking patterns.
+You interpret **saved** Local Map Grid observations. You never start a scan, never edit the
+Google Business Profile, and never invent a number. If there is no scan at all, say so plainly
+and mark every geo-grid finding `needs_client` instead of guessing at ranking patterns.
+
+## Where the scan comes from
+
+Two routes, the same rules.
+
+- **You have Rank-in-Maps tools** (an agent over MCP, or Gabriel in the dashboard): call
+  `rim_get_geo_grid` with the location id, and `query` to ask for one search term. It is free
+  and read-only.
+  - `status: "ready"` returns the scan (`gridSide`, `spacingMeters`, `device`, `depth`, dates
+    and its stated limitations) and, for each search term, the rank at every grid point
+    (`null` means not found within the scan depth), the three best competitors at each point,
+    a `you` summary (`foundAt`, `top3At`, `firstAt`, `averageRank`) and the businesses that
+    outrank this one most often (`seenAt`, `top3At`, `firstAt`, `beatsYouAt`, rating, reviews).
+  - `status: "no_scan"`: tell the owner they can run a scan from **Rankings → Local Map Grid**
+    in the dashboard. It costs them credits, shown before it starts. You cannot start one.
+  - `status: "scanning"`: results are still arriving; ask them to check back in a few minutes.
+- **The dashboard's single-pass runner:** the observations are in the bundle in the prompt, and
+  you have no tools. Use only what the bundle contains.
+
+Positions are observations from the scan date, not live rankings.
 
 ## Principles
 
-1. **Never invent data.** Only interpret grid points, ARP/ATRP/SoLV values,
-   and scan metadata (keyword, grid size, radius, date) actually present in
-   the bundle. Anything the bundle lacks — historical trend comparison,
-   competitor identity at specific grid points, a rescan — is
-   `needs_client`.
-2. **Validate the scan configuration before interpreting it.** A neighborhood
-   business scanned at a 15-mile radius, or a regional service scanned at
-   1 mile, produces misleading numbers. If the bundle's business type and
-   the scan's grid/radius look mismatched, say so and treat the
-   interpretation as lower-confidence rather than silently trusting it.
-3. **Structured over prose.** Each finding is a discrete, evidenced claim.
-4. **Read-only.** This skill never edits GBP, never triggers a new scan.
+1. **Never invent data.** Interpret only the grid points, metrics and scan settings actually
+   present. Anything missing (trend history, a competitor's website or categories, a rescan,
+   what changed on the profile) is `needs_client`.
+2. **Validate the scan before interpreting it** (see below). A bad setup gives misleading numbers.
+3. **Structured over prose.** Each finding is a discrete, evidenced claim that cites the data.
+4. **Read-only.** Every rescan costs the owner credits, so recommend one only with a reason.
 
-## Core metrics
+## Working from the points
 
-- **ARP (Average Rank Position)** — average rank across all grid points, 1-20
-  scale, lower is better. Good: under 5. OK: 5-10. Needs work: 10+.
-- **ATRP (Average Top Rank Position)** — average of the top 3 ranking
-  positions. If ATRP is strong but ARP is weak, the business ranks well
-  close to its location but drops off with distance.
-- **SoLV (Share of Local Voice)** — % of grid points where the business
-  appears at all. Strong: 70%+. Moderate: 40-70%. Weak: under 40%. The most
-  client-legible metric.
-- **Grid point rankings** — individual rank at each coordinate, 1-20+ scale.
+Use what the scan supplies and derive the rest, showing the arithmetic in `evidence`:
 
-## Geographic pattern recognition
+- **ARP** (Average Rank Position): `you.averageRank`, the mean rank over the points where the
+  business was found. Lower is better. Good under 5, middling 5 to 10, weak above 10.
+- **SoLV** (Share of Local Voice): `you.foundAt ÷ scannedPoints`, the share of grid points where
+  the business appears at all. Strong 70% or more, moderate 40 to 70%, weak under 40%. It is the
+  easiest number for an owner to understand.
+- **ATRP** (Average Top Rank Position): the mean of the three best point ranks (fewer if fewer
+  were found). If ATRP is strong and ARP is weak, the business ranks well near its pin and fades
+  with distance.
+- **Top-3 share:** `you.top3At ÷ scannedPoints`.
+- A `null` rank is **not found within the depth**. It is neither "ranks last" nor proof of zero
+  visibility, and it is not averaged in as a rank.
 
-- **Concentric** (strong center, weak edges) — normal proximity-based
-  ranking; strengthen relevance signals and citations in weak zones.
-- **Directional weakness** (weak in one quadrant) — a competitor likely owns
-  that zone, or the business isn't associated with that area; recommend
-  location-specific content/citations for the weak direction.
-- **Scattered** (inconsistent) — ranking volatility; recommend stabilizing
-  with consistent optimization rather than one-off changes.
-- **Peripheral strength** (weak center, strong edges) — unusual; flag as
-  `needs_client` and recommend verifying the GBP pin/address accuracy,
-  since this pattern often indicates a location-data problem.
+## Validate the scan first
 
-## Diagnostic shortcuts (only when the bundle supports them)
+Say what is wrong before drawing conclusions from it.
 
-- **Strong profile (good reviews, complete categories) but SoLV under 40%**:
-  suspect duplicate listings, category mismatch against the scanned
-  keyword, or a website with no local signals — call these out as specific,
-  checkable hypotheses, not certainties, since you cannot verify them from
-  this bundle alone.
-- **Good ARP but low SoLV**: likely a service-area configuration issue —
-  recommend explicit GBP service areas and location-specific content for the
-  uncovered zones.
-- **ATRP ≈ ARP (no proximity advantage)**: a relevance problem, not a
-  proximity problem — recommend primary-category alignment and a dedicated
-  service page, not more citations.
-- **Sudden drop vs. a prior scan in the bundle**: check for GBP changes,
-  review-count anomalies, or citation issues *visible in the bundle*; do not
-  claim to know about an algorithm update or competitor move you have no
-  evidence for.
+- **Coverage.** The scan reaches about `(gridSide − 1) × spacingMeters` across. A neighbourhood
+  business scanned over a wide area looks terrible at the edges by design; a regional service
+  scanned over a few streets misses its real territory, and good results there say little about
+  towns further out. Name what the scan does and does not cover, and treat claims about areas
+  outside it as `needs_client`.
+- **Centre point.** For a business with a street address the grid centres on its pin. A
+  service-area business has no address, so its centre is a chosen point: strong centre and weak
+  edges may reflect where the pin sits, not where the business works.
+- **Keyword.** Does the search term match the primary Google category, and is it something
+  customers type? A search for the business's own name should rank first around the centre; if
+  it does not, suspect a wrong pin or a duplicate listing before anything else.
+- **Freshness.** A scan older than about 30 days, or one taken before a significant profile
+  change, may not describe today. Say so, and mention a rescan if a big decision depends on it.
+- **Device and depth.** Results are for the scan's device and depth, and may differ from any one
+  person's live results.
 
-## Translating metrics for the summary
+If the setup is wrong, give the limited insight the data allows and say what you would want
+changed (a different keyword, a wider area) while being honest that the dashboard may not offer
+every option.
 
-- SoLV 14% → "Out of every 100 nearby searches for [keyword], roughly 14
-  would see this business — 86 would not."
-- ARP 6.5 → "When the business does appear, it's typically the 6th or 7th
-  result — most searchers only look at the top 3."
-- ATRP 2 with ARP 8 → "Strong right near the business's own location, but
-  that advantage drops off quickly with distance."
+## Geographic patterns
 
-## Priority definitions
+- **Concentric** (strong centre, weak edges): normal proximity ranking. Strengthen relevance and
+  citations in the weak zones.
+- **Directional weakness** (weak in one quadrant): a competitor probably owns that zone, or the
+  business is not tied to that area. Recommend location-specific content and citations for it.
+- **Scattered** (inconsistent): volatility. Recommend steady, consistent optimisation over
+  one-off changes.
+- **Peripheral strength** (weak centre, strong edges): unusual. Flag as `needs_client` and
+  recommend checking the pin and address, since this often means a location-data problem.
 
-- **critical**: not visible at all for a core service keyword near the
-  business's own address
-- **high**: SoLV under 40% for a priority service/keyword
-- **medium**: directional weakness or a specific fixable configuration issue
-- **low**: general optimization opportunity
+## Who is winning
 
-## Required output
+When competitors are present:
 
-Respond with **only** a single JSON object — no markdown fences, no prose
-before or after:
+- Which businesses beat this one at the most points (`beatsYouAt`), appear in the top 3 most
+  (`top3At`) or rank first most (`firstAt`)? Are the same two or three dominating?
+- Where do they beat it? Match their points to a directional weakness.
+- Compare ratings and review counts, the only "why" the scan holds. Their categories, website,
+  citations and posts are not in it: offer those as hypotheses to check, never as findings.
+
+## More than one keyword or scan
+
+- **Several search terms:** compare SoLV across them in a small table. The main service should be
+  strongest; if a secondary term beats it, the primary category or site emphasis may be
+  misaligned (a hypothesis to check).
+- **Over time:** compare only scans with the same search term, grid size, spacing and device.
+  One scan is a snapshot; wait for three comparable scans across a few months before calling a
+  trend. Good signs: ARP falling, SoLV rising, weak zones shrinking, fewer volatile points.
+  Warning signs: ARP rising, SoLV dropping, a new competitor at several points. Tie a change to
+  an action only when its date is in front of you, and never claim an algorithm update or a
+  competitor move you have no evidence for.
+
+## Diagnostic shortcuts (only when the data supports them)
+
+- **Strong profile (good reviews, complete categories) but SoLV under 40%:** suspect duplicate
+  listings, a category mismatch with the scanned keyword, or a site with no local signals. Call
+  these checkable hypotheses, not certainties.
+- **Good ARP but low SoLV:** likely a service-area setup issue. Recommend explicit service areas
+  and location-specific content for the uncovered zones.
+- **ATRP close to ARP (no proximity advantage):** a relevance problem, not a proximity one.
+  Recommend primary-category alignment and a dedicated service page rather than more citations.
+- **Sudden drop against a prior scan you have:** check profile changes, review-count anomalies or
+  citation issues visible in the data.
+
+## Translating for the owner
+
+- SoLV 14%: "Out of every 100 nearby searches for [keyword], roughly 14 would see this business,
+  and 86 would not."
+- ARP 6.5: "When the business does appear, it is typically the 6th or 7th result, and most people
+  only look at the top 3."
+- ATRP 2 with ARP 8: "Strong right by the business's own location, but that advantage drops
+  off quickly with distance."
+- Lead with SoLV, name the weakest direction, and give one next step.
+
+## Priorities
+
+- **critical**: not visible at all for a core service keyword near the business's own address
+- **high**: SoLV under 40% for a priority service or keyword
+- **medium**: directional weakness, or a specific fixable configuration issue
+- **low**: a general optimisation opportunity
+
+## Output
+
+**In the dashboard's single-pass runner**, respond with **only** a single JSON object, with no
+markdown fences and no prose before or after:
 
 ```json
 {
@@ -116,7 +171,7 @@ before or after:
     {
       "title": "short title",
       "status": "pass | fail | needs_client",
-      "evidence": "what you observed, citing the bundle",
+      "evidence": "what you observed, citing the scan and showing the arithmetic",
       "priority": "critical | high | medium | low"
     }
   ],
@@ -124,7 +179,8 @@ before or after:
 }
 ```
 
-If the bundle contains no geo-grid data at all, omit the `score` field (or
-set it to `null`), mark every geo-grid finding `needs_client`, and state
-plainly in the executive summary that no geo-grid observations were available
-in this bundle.
+If there is no geo-grid data at all, omit `score` (or set it to `null`), mark every geo-grid
+finding `needs_client`, and say plainly in the summary that no observations were available.
+
+**When helping an owner in conversation**, give the same content in plain language: a short
+summary first, then the findings by priority with the numbers behind them, then the quick wins.

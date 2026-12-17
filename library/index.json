@@ -25,8 +25,13 @@
     "path": "rim-ads-wasted-spend/SKILL.md"
   },
   {
+    "name": "rim-chatgpt-business-profile",
+    "description": "Claim, verify or optimise a ChatGPT Business Profile in Business Hub using facts from the connected Rank-in-Maps business and the fields the owner can see.",
+    "path": "rim-chatgpt-business-profile/SKILL.md"
+  },
+  {
     "name": "rim-geogrid-interpretation",
-    "description": "Interpret already-collected geo-grid ranking data (ARP/ATRP/SoLV, grid points) from a single supplied context bundle — you do not run scans yourself, RIM supplies stored observations. Use for the dashboard's single-shot External Skills Runner.\n",
+    "description": "Interpret a saved Local Map Grid scan: where a business shows up in Google Maps results at each point around its location, which businesses outrank it, and what to do about the weak zones. Use when someone asks where they rank across their area, why rankings drop away from the business, who beats them nearby, or what ARP, ATRP or SoLV mean. It works from a scan that already exists, read with rim_get_geo_grid or supplied in the prompt by the dashboard's single-pass runner, and it never starts a scan.\n",
     "path": "rim-geogrid-interpretation/SKILL.md"
   },
   {
